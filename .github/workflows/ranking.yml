@@ -1,0 +1,19 @@
+# Consulta o ranking duas vezes por semana, para o banco gratis nao pausar por falta de uso.
+# A chave abaixo e publica (a mesma que ja vai no jogo) e so le o placar.
+name: Manter o ranking acordado
+on:
+  schedule:
+    - cron: '23 11 * * 1,4'
+  workflow_dispatch:
+permissions: {}
+jobs:
+  consulta:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: >-
+          curl --fail-with-body --silent --show-error --max-time 30 --retry 4 --retry-all-errors
+          -X POST https://pxvzumclskujzzpcztyh.supabase.co/rest/v1/rpc/placar
+          -H 'apikey: sb_publishable_Ny5ML_fvIfIICjbY72oC7g_Fzv5e8nF'
+          -H 'content-type: application/json'
+          -d '{"p_fase":"prime","p_aparelho":"00000000-0000-4000-8000-000000000001"}'
